@@ -49,3 +49,14 @@ func TestTeamsOutput_SendPlainTitleUnchanged(t *testing.T) {
 	require.NoError(t, err)
 	assert.Equal(t, "{\"text\":\"<h2>Aqua security | Image | nginx:1.25 | Scan report</h2>\nbody\"}", string(body))
 }
+
+// The HTML templates write " and ' as &#34; and &#39; (html_escape in rego-templates/common/common.rego).
+func TestCleanupForAdaptiveCardDecodesEscapedQuotes(t *testing.T) {
+	assert.Equal(t, `Policy: can't run "sh"`, cleanupForAdaptiveCard("<p>Policy: can&#39;t run &#34;sh&#34;</p>"))
+
+	// adaptive-card and raw-message-json build the body with encoding/json, which writes & as &,
+	// so a JSON body has no entity to decode and stays as it is
+	body, err := json.Marshal(map[string]string{"image": `it&#39;s &#34;sh&#34;`})
+	require.NoError(t, err)
+	assert.Equal(t, string(body), cleanupForAdaptiveCard(string(body)))
+}

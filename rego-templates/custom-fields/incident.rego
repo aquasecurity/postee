@@ -36,7 +36,7 @@ incident_data := d if {
 
 incident_detail(key) := object.get(incident_data, key, "")
 
-incident_timestamp := time.format([ts * 1000000, "", "Jan 2, 2006 03:04:05.0"]) if {
+incident_timestamp := time.format([ts * 1000000, "", fields_time_layout]) if {
 	ts := fields_get(["timestamp"], 0)
 	is_number(ts)
 	ts > 0

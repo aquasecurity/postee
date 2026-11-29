@@ -131,6 +131,8 @@ func cleanupForAdaptiveCard(content string) string {
 		"&gt;":      ">",
 		"&amp;":     "&",
 		"&quot;":    "\"",
+		"&#34;":     "\"",
+		"&#39;":     "'",
 	}
 
 	result := content

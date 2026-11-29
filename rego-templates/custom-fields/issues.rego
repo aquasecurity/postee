@@ -14,7 +14,7 @@ issues_severity_label := fields_capitalize(issues_severity) if {
 	fields_capitalize(issues_severity) != ""
 } else := "Unknown"
 
-issues_created := time.format([ts * 1000000000, "", "Jan 2, 2006 3:04:05 PM"]) if {
+issues_created := time.format([ts * 1000000000, "", fields_time_layout]) if {
 	ts := fields_get(["issue_details", "created_at"], 0)
 	is_number(ts)
 	ts > 0

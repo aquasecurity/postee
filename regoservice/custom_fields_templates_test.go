@@ -223,7 +223,18 @@ func TestIncidentCustomFieldsTeams(t *testing.T) {
 		assert.Contains(t, d, "<p><b>Type:</b> Malware</p>")
 		assert.Contains(t, d, "<p><b>Malware detection:</b> </p>")
 		assert.Contains(t, d, "<p><b>Malware name:</b> EICAR</p>")
-		assert.Contains(t, d, "<p><b>Timestamp:</b> Nov 14, 2023 10:13:20.0</p>")
+		assert.Contains(t, d, "<p><b>Timestamp:</b> Nov 14, 2023 10:13:20 PM</p>")
+	})
+
+	t.Run("timestamp shows AM or PM", func(t *testing.T) {
+		// 12 hours apart: without AM or PM both show as 10:13:20
+		tests := map[string]string{
+			`{"timestamp": 1699956800000}`: "<p><b>Timestamp:</b> Nov 14, 2023 10:13:20 AM</p>",
+			`{"timestamp": 1700000000000}`: "<p><b>Timestamp:</b> Nov 14, 2023 10:13:20 PM</p>",
+		}
+		for input, want := range tests {
+			assert.Contains(t, evalTemplate(t, "postee.incident.customfields.teams", parseInput(t, input))["description"], want)
+		}
 	})
 
 	t.Run("field subset", func(t *testing.T) {

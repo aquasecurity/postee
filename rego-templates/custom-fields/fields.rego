@@ -86,6 +86,9 @@ fields_capitalize(s) := sprintf("%s%s", [upper(substring(s, 0, 1)), lower(substr
 	count(s) > 0
 } else := ""
 
+# fields_time_layout is the date and time layout of the templates: a 12-hour clock with AM or PM.
+fields_time_layout := "Jan 2, 2006 3:04:05 PM"
+
 # Helpers of the styled email templates (*-custom-fields-email).
 
 # fields_email_logo_src is the Aqua logo (SVG) as a data URI. It is the image of the vuls-email logo.
